@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="易背是简易工作室出品的古诗文与课文背诵辅助工具：拍照或导入文档生成背诵卡，逐句过关，数据全本地。内含完整使用帮助。">
+  <title>易背 — 让每一句古文，都易背｜古诗文背诵辅助</title>
+  <meta property="og:title" content="易背 — 让每一句古文，都易背">
+  <meta property="og:description" content="拍下要背的课文，拆成一张张卡片，逐句过关。数据全本地，与《简词》同源的同门产品。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jianci.net.cn/yibei.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F97316'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffffff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --accent: #F97316;
+      --accent-deep: #EA580C;
+      --accent-soft: #FFF7ED;
+      --accent-line: #FED7AA;
+      --paper: #FDFBF7;
+      --bg: #FFFFFF;
+      --bg-soft: #FAF8F4;
+      --ink: #2D2925;
+      --ink-soft: #57514B;
+      --muted: #726B63;
+      --faint: #9A9289;
+      --line: #EDE7DF;
+      --green: #4A7C61;
+      --green-soft: #EEF4EF;
+      --radius: 18px;
+      --shadow: 0 12px 34px rgba(45, 35, 25, 0.055);
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      --serif: "Songti SC", SimSun, serif;
+      --container: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background: #FFEDD5; color: var(--ink); }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    img { max-width: 100%; height: auto; }
+    .skip-link { position: absolute; top: -100px; left: 1rem; z-index: 100; padding: 0.6rem 1rem; background: var(--ink); color: #FFF; border-radius: 8px; font-size: 0.875rem; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding-left: clamp(1.25rem, 5vw, 2.5rem); padding-right: clamp(1.25rem, 5vw, 2.5rem); }
+    section[id] { scroll-margin-top: 88px; }
+
+    /* 顶部导航 */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); border-bottom: 1px solid rgba(45,41,37,0.06); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); }
+    .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: 68px; }
+    .nav-studio, .nav-peer { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.8125rem; letter-spacing: 0.02em; text-decoration: none; transition: color 180ms ease; }
+    .nav-studio { justify-self: start; }
+    .nav-peer { justify-self: end; }
+    .nav-studio::before { content: "←"; color: var(--accent); font-size: 0.75rem; }
+    .nav-peer span { color: var(--accent); font-size: 0.75rem; }
+    .nav-studio:hover, .nav-peer:hover { color: var(--ink); }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; white-space: nowrap; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(249,115,22,0.12); flex: none; }
+    .brand-name { color: var(--ink); font-family: var(--serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.12em; }
+    .brand-sub { color: var(--faint); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.18em; }
+
+    /* 品牌区 */
+    .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--paper) 0%, #FFFFFF 100%); border-bottom: 1px solid var(--line); }
+    .hero::before { content: ""; position: absolute; top: -420px; left: 50%; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(249,115,22,0.09), rgba(249,115,22,0) 66%); transform: translateX(-50%); pointer-events: none; }
+    .hero-watermark { position: absolute; left: -4%; bottom: -18%; color: rgba(249,115,22,0.035); font-family: var(--serif); font-size: clamp(12rem, 22vw, 20rem); line-height: 1; pointer-events: none; -webkit-user-select: none; user-select: none; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(260px, 0.76fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-top: clamp(2.75rem, 5vw, 4rem); padding-bottom: clamp(3rem, 5.5vw, 4.5rem); }
+    .hero-copy { max-width: 36rem; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.7rem; margin: 0; color: var(--accent); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+    .hero-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent-line); }
+    .hero h1 { margin: 1rem 0 0; color: var(--ink); font-family: var(--serif); font-size: clamp(3.6rem, 8vw, 6rem); font-weight: 600; line-height: 1; letter-spacing: 0.1em; }
+    .hero-slogan { margin: 1.1rem 0 0; color: var(--ink); font-family: var(--serif); font-size: clamp(1.65rem, 3.2vw, 2.35rem); font-weight: 600; line-height: 1.45; letter-spacing: 0.02em; }
+    .hero-sub { margin: 0.45rem 0 0; color: var(--accent-deep); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.1em; }
+    .hero-intro { max-width: 31em; margin: 1.05rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.95; }
+    .nowrap { white-space: nowrap; }
+    .hero-actions { margin-top: 1.6rem; }
+    .appstore-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 54px; padding: 0 1.65rem; border-radius: 14px; background: var(--accent); color: #FFF; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.03em; text-decoration: none; box-shadow: 0 12px 26px rgba(249,115,22,0.22); transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+    .appstore-btn:hover { background: var(--accent-deep); transform: translateY(-2px); box-shadow: 0 16px 30px rgba(249,115,22,0.26); }
+    .appstore-btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+    .hero-meta { margin: 0.85rem 0 0; color: var(--faint); font-size: 0.8125rem; letter-spacing: 0.03em; }
+    .hero-media { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .hero-media::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(249,115,22,0.14), rgba(249,115,22,0) 68%); pointer-events: none; }
+    .phone { position: relative; z-index: 1; width: min(100%, 228px); padding: 8px; background: #211D19; border-radius: 42px; box-shadow: 0 28px 58px rgba(45, 35, 25, 0.18), inset 0 0 0 1px rgba(255,255,255,0.08); }
+    .phone-screen { position: relative; aspect-ratio: 9 / 19.2; overflow: hidden; border-radius: 34px; background: #ECE9E3; }
+    .phone-island { position: absolute; top: 10px; left: 50%; z-index: 2; width: 34%; height: 15px; border-radius: 999px; background: #211D19; transform: translateX(-50%); }
+    .phone-placeholder { position: absolute; inset: 30px 15px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.55rem; border: 1px dashed #CFC8BE; border-radius: 22px; background: rgba(255,255,255,0.32); color: #9A9289; text-align: center; }
+    .phone-placeholder svg { width: 34px; height: 34px; opacity: 0.55; }
+    .phone-placeholder strong { color: #7B746C; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; }
+    .phone-placeholder span { color: #A39B92; font-size: 0.6875rem; letter-spacing: 0.12em; }
+    .phone-shot { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .phone-seal { position: absolute; z-index: 2; right: max(0px, 4%); bottom: 11%; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 12px; background: var(--accent); color: #FFF; font-family: var(--serif); font-size: 1rem; letter-spacing: 0.04em; box-shadow: 0 10px 22px rgba(249,115,22,0.26); transform: rotate(6deg); }
+
+    /* 三卖点 */
+    .features { padding-top: clamp(3.5rem, 6vw, 5rem); padding-bottom: clamp(3.5rem, 6vw, 5rem); background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+    .feature-head { max-width: 44rem; margin: 0 auto clamp(2rem, 4vw, 2.75rem); text-align: center; }
+    .feature-head h2 { margin: 0.9rem 0 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .feature-card { padding: 1.6rem 1.4rem 1.5rem; background: #FFF; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+    .feature-card:hover { transform: translateY(-4px); border-color: var(--accent-line); box-shadow: 0 16px 36px rgba(45, 35, 25, 0.08); }
+    .feature-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-deep); }
+    .feature-icon svg { width: 24px; height: 24px; }
+    .feature-card h3 { margin: 1.05rem 0 0; color: var(--ink); font-size: 1.1rem; font-weight: 600; line-height: 1.5; }
+    .feature-card p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.85; }
+
+    /* 帮助入口 */
+    .help-intro { padding-top: clamp(3.5rem, 6vw, 5rem); padding-bottom: clamp(1.5rem, 3vw, 2.5rem); text-align: center; background: #FFF; }
+    .help-title { margin: 0.9rem 0 0; color: var(--ink); font-family: var(--serif); font-size: clamp(1.9rem, 3.6vw, 2.5rem); font-weight: 600; line-height: 1.4; }
+    .help-intro .section-lead { max-width: 40em; }
+    .help-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+    .pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: #FFF; color: var(--muted); font-size: 0.75rem; }
+    .pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+
+    /* 原有帮助内容样式 */
+    .section { padding-top: clamp(3.5rem, 7vw, 5rem); padding-bottom: clamp(3.5rem, 7vw, 5rem); }
+    .section-soft { background: var(--bg-soft); }
+    .section-head { max-width: 42rem; margin: 0 auto clamp(2rem, 4vw, 3rem); text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.65rem; margin: 0; color: var(--accent); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 18px; height: 1px; background: var(--accent-line); flex: none; }
+    h2 { margin: 1rem 0 0; color: var(--ink); font-family: var(--serif); font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 600; line-height: 1.4; }
+    .section-lead { max-width: 42rem; margin: 0.8rem auto 0; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+
+    .guide-card { padding: clamp(1.5rem, 3.5vw, 2.25rem); background: #FFF; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .guide-label { margin: 0; color: var(--accent); font-size: 0.625rem; font-weight: 600; letter-spacing: 0.16em; line-height: 1.5; text-transform: uppercase; }
+    .guide-title { margin: 0.55rem 0 0; color: var(--ink); font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.5; }
+    .steps { display: grid; gap: 0; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+    .step { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0.9rem; padding-bottom: 1.5rem; }
+    .step:last-child { padding-bottom: 0; }
+    .step:not(:last-child)::before { content: ""; position: absolute; top: 32px; bottom: 0; left: 15px; width: 1px; background: var(--accent-line); }
+    .step-num { position: relative; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--accent-line); border-radius: 50%; background: #FFF; color: var(--accent); font-size: 0.75rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+    .step h4 { margin: 0.15rem 0 0; color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.65; }
+    .step p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+    .step strong { color: var(--ink); font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .card { padding: clamp(1.25rem, 3vw, 1.75rem); background: #FFF; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card h3 { margin: 0; color: var(--ink); font-size: 1.05rem; font-weight: 600; line-height: 1.55; }
+    .card p { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.85; }
+    .card ul { margin: 0.7rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.85; }
+    .card li + li { margin-top: 0.35rem; }
+    .card-soft { background: var(--bg-soft); }
+    .card-accent { background: var(--accent-soft); border-color: var(--accent-line); }
+    .card-green { background: var(--green-soft); border-color: #DCEBE2; }
+    .icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 0.9rem; border-radius: 12px; background: var(--accent-soft); color: var(--accent-deep); font-size: 1.1rem; font-weight: 600; }
+    .icon-green { background: #E3F0E8; color: var(--green); }
+
+    .file-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.9rem; }
+    .file-table th, .file-table td { padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .file-table th { color: var(--ink); background: var(--bg-soft); font-weight: 600; white-space: nowrap; }
+    .file-table td { color: var(--muted); line-height: 1.8; }
+    .file-table tr:last-child td { border-bottom: none; }
+    .file-table code, .inline-code { background: var(--bg-soft); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.875em; overflow-wrap: anywhere; }
+
+    .faq-list { display: grid; gap: 0.875rem; max-width: 54rem; margin: 0 auto; }
+    .faq-item { background: #FFF; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 20px rgba(20,20,20,0.025); }
+    .faq-item summary { position: relative; display: flex; align-items: baseline; gap: 0.8rem; padding: 1.2rem 3.2rem 1.2rem 1.4rem; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.7; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; position: absolute; top: 50%; right: 1.4rem; color: var(--accent); font-size: 1.35rem; font-weight: 300; line-height: 1; transform: translateY(-50%); transition: transform 180ms ease; }
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    .faq-num { color: var(--accent); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; flex: none; }
+    .faq-answer { padding: 0 3.2rem 1.3rem 3.15rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.85; }
+    .faq-answer p { margin: 0; }
+
+    .note { margin-top: 1.25rem; padding: 1rem 1.1rem; border: 1px dashed var(--accent-line); border-radius: 12px; background: var(--accent-soft); color: #6E5A44; font-size: 0.9rem; line-height: 1.8; }
+    .note strong { color: var(--accent-deep); }
+
+    /* 页脚 */
+    .site-footer { padding-top: clamp(2.5rem, 5vw, 3.5rem); padding-bottom: 2rem; background: #221E1A; color: rgba(255,255,255,0.62); font-size: 0.9375rem; line-height: 1.75; }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-brand { display: flex; flex-direction: column; gap: 0.25rem; }
+    .footer-brand-main { display: inline-flex; align-items: center; gap: 0.65rem; color: #FFF; font-size: 1rem; font-weight: 600; letter-spacing: 0.06em; }
+    .footer-brand-main .brand-dot { width: 8px; height: 8px; box-shadow: none; }
+    .footer-brand small { color: rgba(255,255,255,0.4); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em; }
+    .footer-nav { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.875rem; }
+    .footer-nav a { color: rgba(255,255,255,0.62); text-decoration: none; transition: color 180ms ease; }
+    .footer-nav a:hover { color: #FFF; }
+    .footer-legal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .legal-group { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.8125rem; }
+    .legal-group strong { color: rgba(255,255,255,0.88); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; }
+    .legal-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.55rem; }
+    .legal-links span { color: rgba(255,255,255,0.25); }
+    .legal-group a { color: rgba(255,255,255,0.62); text-decoration: none; transition: color 180ms ease; }
+    .legal-group a:hover { color: #FFF; text-decoration: underline; }
+    .footer-placeholder { color: rgba(255,255,255,0.42); text-decoration: underline dotted; text-underline-offset: 4px; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.42); font-size: 0.8125rem; }
+
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; text-align: center; }
+      .hero-copy { margin: 0 auto; }
+      .hero-slogan, .hero-sub, .hero-intro { margin-left: auto; margin-right: auto; }
+      .hero-actions { display: flex; justify-content: center; }
+      .hero-watermark { left: 50%; transform: translateX(-50%); }
+      .hero-media { order: 2; }
+      .phone { width: 200px; }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { height: 62px; }
+      .brand-sub { display: none; }
+      .nav-studio, .nav-peer { font-size: 0.75rem; }
+      .hero-inner { padding-top: 2.25rem; padding-bottom: 2.75rem; }
+      .hero h1 { font-size: clamp(3.2rem, 17vw, 4.2rem); }
+      .hero-slogan { font-size: clamp(1.45rem, 6.5vw, 1.85rem); }
+      .hero-sub { font-size: 0.875rem; }
+      .hero-intro { font-size: 0.9375rem; line-height: 1.9; }
+      .hero-actions { margin-top: 1.35rem; }
+      .appstore-btn { width: 100%; max-width: 300px; }
+      .hero-meta { font-size: 0.75rem; }
+      .hero-media { display: none; }
+      .features { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+      .feature-grid { grid-template-columns: minmax(0, 1fr); }
+      .section { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .file-table { display: block; overflow-x: auto; white-space: nowrap; }
+      .file-table td { white-space: normal; }
+      .faq-item summary { padding: 1.1rem 2.8rem 1.1rem 1.2rem; font-size: 0.9375rem; }
+      .faq-answer { padding: 0 1.2rem 1.2rem; }
+      .footer-top { flex-direction: column; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; }
+      .footer-legal { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    }
+
+    @media (max-width: 420px) {
+      .header-inner { gap: 0.5rem; }
+      .brand-name { font-size: 0.9375rem; }
+      .nav-studio, .nav-peer { font-size: 0.6875rem; }
+    }
+
+    @media (max-height: 740px) and (min-width: 961px) {
+      .hero-inner { padding-top: 2rem; padding-bottom: 2.5rem; }
+      .hero h1 { font-size: clamp(3.2rem, 6.5vw, 5rem); }
+      .phone { width: 200px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+      .feature-card:hover, .appstore-btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="nav-studio" href="https://jianci.net.cn">简易工作室</a>
+      <a class="brand" href="yibei.html" aria-label="易背首页">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">易背</span>
+        <span class="brand-sub">YIBEI</span>
+      </a>
+      <a class="nav-peer" href="index.html">简词 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 品牌宣传区 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero-watermark" aria-hidden="true">背</span>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">古诗文 · 课文 · 背诵辅助</p>
+          <h1 id="hero-title">易背</h1>
+          <p class="hero-slogan">让每一句古文,都易背</p>
+          <p class="hero-sub">背诵不再难,一背就过</p>
+          <p class="hero-intro">拍下要背的课文,拆成一张张卡片,逐句过关——背诵从<span class="nowrap">"硬啃"</span>变成<span class="nowrap">"闯关"</span>。</p>
+          <div class="hero-actions">
+            <!-- 占位：替换为易背 App Store 链接 -->
+            <a class="appstore-btn" href="#" data-placeholder="App Store 链接" aria-label="App Store 下载（链接待补充）">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.05 12.54c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.16-3 .9-3.78.9-.78 0-1.98-.88-3.26-.86-1.68.03-3.23.98-4.09 2.48-1.75 3.03-.45 7.52 1.25 9.98.83 1.2 1.81 2.55 3.1 2.5 1.24-.05 1.71-.8 3.21-.8 1.49 0 1.92.8 3.23.78 1.34-.02 2.18-1.22 3-2.43.95-1.39 1.34-2.74 1.36-2.81-.03-.01-2.6-1-2.64-4.02zM14.68 5.3c.69-.84 1.16-2 1.03-3.16-1 .04-2.2.67-2.91 1.5-.64.74-1.2 1.92-1.05 3.05 1.11.09 2.24-.56 2.93-1.39z"/></svg>
+              <span>App Store 下载</span>
+            </a>
+          </div>
+          <p class="hero-meta">iPhone · 无需注册 · 数据仅存本机</p>
+        </div>
+        <div class="hero-media" role="img" aria-label="易背 App 界面占位，待替换真机截图">
+          <div class="phone">
+            <div class="phone-screen">
+              <span class="phone-island" aria-hidden="true"></span>
+              <!-- 待替换真机截图：将下方 .phone-placeholder 替换为 <img class="phone-shot" src="images/yibei-home.png" alt="易背 App 界面"> -->
+              <div class="phone-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="12" height="16" rx="2"/><path d="M11 8h4M11 12h4M11 16h2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>
+                <strong>真机截图</strong>
+                <span>待替换</span>
+              </div>
+            </div>
+          </div>
+          <span class="phone-seal" aria-hidden="true">易背</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三卖点 -->
+    <section class="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="feature-head">
+          <p class="eyebrow">Highlights</p>
+          <h2 id="features-title">为逐句背诵而设计</h2>
+          <p class="section-lead">从拆卡到过关，再到数据存放，每一步都保持简单。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M7 6V3h13v15h-4"/><path d="M7 11h5M7 15h5"/></svg>
+            </span>
+            <h3>化整为零</h3>
+            <p>长篇古文拆成一张张卡片,每次只背一小步</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16.5 9"/></svg>
+            </span>
+            <h3>逐句过关</h3>
+            <p>背出上句接下句,卡壳即提示,句句扎实</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 9.5 4.1-1.1 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>隐私无忧</h3>
+            <p>无需注册,数据全本地,学情只属于你</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 使用帮助入口 -->
+    <section class="help-intro" id="help" aria-labelledby="help-title">
+      <div class="container">
+        <p class="eyebrow">Help Center</p>
+        <h2 class="help-title" id="help-title">使用帮助</h2>
+        <p class="section-lead">拍照、导入、校对、复习，一步步把纸面内容变成可背诵的卡片。</p>
+        <div class="help-meta" aria-label="帮助内容概览">
+          <span class="pill">3–5 分钟读完</span>
+          <span class="pill">拍照建卡</span>
+          <span class="pill">docx / txt 导入</span>
+          <span class="pill">数据仅存本机</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quick-start" aria-labelledby="quick-start-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Getting Started</p>
+          <h2 id="quick-start-title">快速上手：拍照建卡</h2>
+          <p class="section-lead">从一张清楚的照片开始，跟着编号一步一步操作即可。</p>
+        </div>
+
+        <article class="guide-card">
+          <p class="guide-label">Guide 01</p>
+          <h3 class="guide-title">拍照 → 确认 → 四角调整 → 识别 → 确认 → 保存</h3>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div>
+                <h4>打开拍照入口</h4>
+                <p>在首页点「导入」，选择「拍照」；也可以从「新建」页右上角直接进入拍照识别。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div>
+                <h4>拍照或从相册选择</h4>
+                <p>拍下需要背诵的页面，或从相册选一张已有图片。拍完先看方向是否正确，照片是否清晰；不满意可以重拍或换图。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div>
+                <h4>调整四个角</h4>
+                <p>拖动画面上的四个圆点，分别对齐纸张的四个角。四个角是<strong>各自独立</strong>的，拖一个不会带动其他三个；也可以按住四边形内部整体移动。自动识别边缘失败时，直接手动对齐即可。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">04</span>
+              <div>
+                <h4>识别文字</h4>
+                <p>点「识别文字」，等待识别完成。识别结果会自动做透视校正，把倾斜的纸面拉正。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">05</span>
+              <div>
+                <h4>在确认页检查文字</h4>
+                <p>逐段核对识别结果，发现错字、漏字可以直接修改。标黄的文字表示识别把握较低，请重点校对。需要补拍时，点「继续拍照/相册追加」，新内容会追加到当前文字末尾，不会覆盖你已经改过的内容。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">06</span>
+              <div>
+                <h4>选择保存位置</h4>
+                <p>选择新建母卡，或追加到已有母卡；最后点「导入并背诵」或「仅保存」。确认之前不会写入卡片库。</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="file-import" aria-labelledby="file-import-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">File Import</p>
+          <h2 id="file-import-title">文件导入：docx / txt</h2>
+          <p class="section-lead">除了拍照，也可以把整理好的文档导入易背。</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>支持的文件</h3>
+            <table class="file-table">
+              <thead>
+                <tr>
+                  <th>格式</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>.txt</code></td>
+                  <td>纯文本文件，最大 5 MB。</td>
+                </tr>
+                <tr>
+                  <td><code>.docx</code></td>
+                  <td>Word 文档，最大 20 MB。表格会按“一行一文本行、单元格用制表符分隔”的方式导入。</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="card card-accent">
+            <h3>遇到拦截提示怎么办</h3>
+            <ul>
+              <li><strong>提示已加密：</strong>先取消 Word 密码保护，或另存为不加密的 .docx。</li>
+              <li><strong>提示旧版 .doc：</strong>用 Word / WPS / Pages 另存为 .docx。</li>
+              <li><strong>提示文件过大：</strong>压缩文档里的图片，或拆成几个文件；也可以改用拍照识别。</li>
+              <li><strong>提示未提取到文字：</strong>文档可能只有图片，请改用拍照识别。</li>
+              <li><strong>提示文件损坏或结构异常：</strong>重新导出 .docx；不确定来源的文件不要导入。</li>
+              <li><strong>提示内容过长：</strong>按章节拆成多次导入。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="note">
+          <strong>小提示：</strong>Word 里的表格会变成一行一行的文字；如果表格列很多，导入后在确认页按需要改成空格或分号即可。
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="photo-tips" aria-labelledby="photo-tips-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Photo Tips</p>
+          <h2 id="photo-tips-title">拍照技巧</h2>
+          <p class="section-lead">照片越清楚，识别越省心。拍之前先看这四点。</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="icon" aria-hidden="true">光</span>
+            <h3>光线充足</h3>
+            <p>在明亮、均匀的光线下拍摄，避免背光和强烈反光。光线太暗时，App 会提醒你重拍或换一张更亮的照片。</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">平</span>
+            <h3>纸张摆正、铺平</h3>
+            <p>尽量把纸放在平整桌面上，减少卷边和阴影。手机与纸面保持平行，不要拍得太斜。</p>
+          </article>
+          <article class="card">
+            <span class="icon" aria-hidden="true">角</span>
+            <h3>四角对齐纸边</h3>
+            <p>进入裁剪页后，把四个圆点分别对齐纸张四角。纸边在画面里越完整，透视校正和识别越准确。</p>
+          </article>
+          <article class="card card-green">
+            <span class="icon icon-green" aria-hidden="true">衬</span>
+            <h3>白纸配深色桌面</h3>
+            <p>白纸放在深色桌面上，纸边更容易被自动识别。纯白桌面或纸张铺满画面时，自动检测可能失败，手动拖四角即可。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="yellow-text" aria-labelledby="yellow-text-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Proofreading</p>
+          <h2 id="yellow-text-title">标黄文字怎么处理</h2>
+          <p class="section-lead">标黄不是错误，而是提醒你“这里识别把握较低”。</p>
+        </div>
+
+        <article class="guide-card">
+          <ol class="steps">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div>
+                <h4>先对照原图</h4>
+                <p>把标黄文字和原照片逐字对照，重点看形近字、标点、数字和段落开头。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div>
+                <h4>直接修改</h4>
+                <p>在确认页点进文字框，把标黄部分改成正确内容。修改后就可以正常保存。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div>
+                <h4>标黄太多就重拍</h4>
+                <p>如果一大段都标黄，通常是照片太暗、太斜或文字太小。返回重拍，或重新调整四角，往往比逐字修改更快。</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="review" aria-labelledby="review-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Review &amp; Manage</p>
+          <h2 id="review-title">复习、多图追加与取消</h2>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>卡片复习</h3>
+            <p>保存后打开母卡，可以逐块查看子卡。点卡片翻转正面/背面；按页面底部按钮标记学习状态，已掌握的内容会锁定；也可以在母卡里选择「合并背诵」或「整卡背诵」。</p>
+          </article>
+          <article class="card">
+            <h3>多图追加</h3>
+            <p>在拍照识别确认页点「继续拍照/相册追加」，可以继续添加下一张。新内容追加到末尾，不会覆盖你已修改的文字；如果某一张识别失败，之前的草稿和已追加张数都会保留。</p>
+          </article>
+          <article class="card">
+            <h3>取消与放弃</h3>
+            <p>点左上角「取消」可以退出导入。如果确认页已经有文字，App 会先询问是否放弃本次导入；选择放弃后不会写入任何卡片。</p>
+          </article>
+          <article class="card card-soft">
+            <h3>数据在哪里</h3>
+            <p>照片、识别文字、卡片和学习记录只保存在本机。易背不需要登录，也不会上传这些内容。卸载 App 会删除本地数据。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">常见问题</h2>
+          <p class="section-lead">识别、文件格式和数据存放，你可能想知道的答案。</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary><span class="faq-num">Q1</span><span>识别不准怎么办？</span></summary>
+            <div class="faq-answer"><p>先看标黄提示，逐字对照原图修改；如果大片不准，返回重拍。拍摄时保持光线充足、纸张铺平、四角对齐纸边，通常能明显改善。</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary><span class="faq-num">Q2</span><span>哪些文件不支持？</span></summary>
+            <div class="faq-answer"><p>目前支持 .txt 和 .docx。旧版 .doc、加密的 Word、只有图片没有文字的 Word、损坏或结构异常的文件会被拦截。可以另存为 .docx、取消密码，或改用拍照识别。</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary><span class="faq-num">Q3</span><span>我的数据存在哪里？会上传吗？</span></summary>
+            <div class="faq-answer"><p>照片、识别文字、卡片和学习记录只保存在你的设备本地。易背不需要账号，不接入广告或第三方分析，也不会把这些内容上传到服务器。</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary><span class="faq-num">Q4</span><span>换手机或卸载 App，数据会丢吗？</span></summary>
+            <div class="faq-answer"><p>数据保存在本机；卸载 App 会删除本地数据。如果使用同一 Apple ID 并开启系统备份，App 数据可能随设备备份恢复，具体取决于你的 iCloud 或电脑备份设置。</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary><span class="faq-num">Q5</span><span>多张图片追加会覆盖前面的内容吗？</span></summary>
+            <div class="faq-answer"><p>不会。每次追加都接在当前文字末尾；你已经修改过的内容会保留。某一张识别失败时，之前的草稿和追加记录也不会丢失。</p></div>
+          </details>
+
+          <details class="faq-item">
+            <summary><span class="faq-num">Q6</span><span>拍照后照片方向不对？</span></summary>
+            <div class="faq-answer"><p>易背会自动按拍摄方向校正照片。若仍看到方向异常，请重拍或重新从相册选择，并确认照片在图库中显示正常。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-brand-main">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>易背</span>
+          </span>
+          <small>简易工作室</small>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="https://jianci.net.cn">简易工作室</a>
+          <a href="index.html">简词</a>
+          <a href="yibei.html">易背首页</a>
+          <a href="help.html">使用帮助</a>
+        </nav>
+      </div>
+      <div class="footer-legal" aria-label="法律文件">
+        <div class="legal-group">
+          <strong>易背</strong>
+          <div class="legal-links"><a href="yibei-terms.html">用户协议</a><span aria-hidden="true">·</span><a href="yibei-privacy.html">隐私政策</a></div>
+        </div>
+        <div class="legal-group">
+          <strong>简词</strong>
+          <div class="legal-links"><a href="terms.html">用户协议</a><span aria-hidden="true">·</span><a href="privacy.html">隐私政策</a></div>
+        </div>
+        <div class="legal-group">
+          <strong>简词扫描</strong>
+          <div class="legal-links"><a href="terms.html">用户协议</a><span aria-hidden="true">·</span><a href="privacy.html">隐私政策</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 易背 · 简易工作室</span>
+        <span>设计与开发：陈盛浩 · 简易工作室</span>
+        <!-- 占位：替换为正式备案号与备案链接 -->
+        <span class="footer-placeholder">备案号占位</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
