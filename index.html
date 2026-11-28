@@ -1,31 +1,295 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>易背 App 隐私政策</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 40px 20px; color: #333; }
-        h1 { border-bottom: 1px solid #eaecef; padding-bottom: 0.3em; }
-        h2 { margin-top: 1.5em; font-size: 1.2em; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="易背隐私政策：数据不出设备、系统权限说明、存储与删除、未成年人保护及联系方式。">
+  <title>隐私政策 · 易背 Yibei</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F97316'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffffff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --accent: #F97316;
+      --accent-deep: #EA580C;
+      --accent-soft: #FFF7ED;
+      --accent-line: #FED7AA;
+      --paper: #FDFBF7;
+      --bg: #FFFFFF;
+      --bg-soft: #FAF8F4;
+      --ink: #2D2925;
+      --ink-soft: #57514B;
+      --muted: #726B63;
+      --faint: #9A9289;
+      --line: #EDE7DF;
+      --green: #4A7C61;
+      --green-soft: #EEF4EF;
+      --radius: 18px;
+      --shadow: 0 12px 34px rgba(45, 35, 25, 0.055);
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      --serif: "Songti SC", SimSun, serif;
+      --container: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.8; letter-spacing: 0.01em; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #FFEDD5; color: var(--ink); }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .skip-link { position: absolute; top: -100px; left: 1rem; z-index: 100; padding: 0.6rem 1rem; background: var(--ink); color: #FFF; border-radius: 8px; font-size: 0.875rem; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding-left: clamp(1.25rem, 5vw, 2.5rem); padding-right: clamp(1.25rem, 5vw, 2.5rem); }
+    section[id], h2[id], h3[id] { scroll-margin-top: 96px; }
+
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); border-bottom: 1px solid rgba(45,41,37,0.06); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); }
+    .header-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; height: 68px; }
+    .nav-studio, .nav-peer { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.8125rem; letter-spacing: 0.02em; text-decoration: none; transition: color 180ms ease; }
+    .nav-studio { justify-self: start; }
+    .nav-peer { justify-self: end; }
+    .nav-studio::before { content: "←"; color: var(--accent); font-size: 0.75rem; }
+    .nav-peer span { color: var(--accent); font-size: 0.75rem; }
+    .nav-studio:hover, .nav-peer:hover { color: var(--ink); }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; white-space: nowrap; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(249,115,22,0.12); flex: none; }
+    .brand-name { color: var(--ink); font-family: var(--serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.12em; }
+    .brand-sub { color: var(--faint); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.18em; }
+
+    .doc-hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--paper) 0%, #FFFFFF 100%); border-bottom: 1px solid var(--line); }
+    .doc-hero::before { content: ""; position: absolute; top: -420px; left: 50%; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(249,115,22,0.09), rgba(249,115,22,0) 66%); transform: translateX(-50%); pointer-events: none; }
+    .doc-hero-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: clamp(2.75rem, 6vw, 4.25rem) clamp(1.25rem, 5vw, 2.5rem) clamp(2rem, 4vw, 2.75rem); }
+    .doc-eyebrow { display: inline-flex; align-items: center; gap: 0.7rem; margin: 0; color: var(--accent); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+    .doc-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent-line); }
+    .doc-hero h1 { margin: 1rem 0 0; color: var(--ink); font-family: var(--serif); font-size: clamp(2rem, 5.4vw, 2.85rem); font-weight: 600; line-height: 1.3; letter-spacing: 0.06em; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin: 1rem 0 0; color: var(--muted); font-size: 0.875rem; }
+
+    .doc-body { max-width: 680px; margin: 0 auto; padding: 1.5rem clamp(1.25rem, 5vw, 2.5rem) clamp(3.5rem, 7vw, 5rem); }
+    .doc-section { padding: 1.9rem 0; border-bottom: 1px solid var(--line); }
+    .doc-section:last-child { border-bottom: 0; padding-bottom: 0; }
+    .doc-body h2 { margin: 0 0 1rem; color: var(--ink); font-size: 1.3rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.02em; }
+    .doc-body h3 { margin: 1.5rem 0 0.7rem; color: var(--ink); font-size: 1.05rem; font-weight: 600; line-height: 1.5; }
+    .doc-body p { margin: 0 0 1rem; color: var(--ink-soft); }
+    .doc-body p:last-child { margin-bottom: 0; }
+    .doc-body ul { margin: 0; padding-left: 1.25rem; }
+    .doc-body li { margin: 0.55rem 0; color: var(--ink-soft); }
+    .doc-body li::marker { color: var(--accent); }
+    .doc-body strong { color: var(--ink); font-weight: 600; }
+    .doc-body a { color: var(--accent-deep); text-underline-offset: 3px; }
+    .doc-body .lead { color: var(--ink); }
+
+    .table-wrap { margin: 0 0 1.1rem; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .permission-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+    .permission-table th, .permission-table td { border: 1px solid var(--line); padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; }
+    .permission-table th { background: var(--bg-soft); color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .permission-table td { color: var(--ink-soft); }
+
+    .site-footer { padding-top: clamp(2.5rem, 5vw, 3.5rem); padding-bottom: 2rem; background: #221E1A; color: rgba(255,255,255,0.62); font-size: 0.9375rem; line-height: 1.75; }
+    .footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-brand { display: flex; flex-direction: column; gap: 0.25rem; }
+    .footer-brand-main { display: inline-flex; align-items: center; gap: 0.65rem; color: #FFF; font-size: 1rem; font-weight: 600; letter-spacing: 0.06em; }
+    .footer-brand-main .brand-dot { width: 8px; height: 8px; box-shadow: none; }
+    .footer-brand small { color: rgba(255,255,255,0.4); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.16em; }
+    .footer-nav { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.875rem; }
+    .footer-nav a { color: rgba(255,255,255,0.62); text-decoration: none; transition: color 180ms ease; }
+    .footer-nav a:hover { color: #FFF; }
+    .footer-legal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+    .legal-group { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.8125rem; }
+    .legal-group strong { color: rgba(255,255,255,0.88); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; }
+    .legal-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.55rem; }
+    .legal-links span { color: rgba(255,255,255,0.25); }
+    .legal-group a { color: rgba(255,255,255,0.62); text-decoration: none; transition: color 180ms ease; }
+    .legal-group a:hover { color: #FFF; text-decoration: underline; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.42); font-size: 0.8125rem; }
+    .footer-bottom a { color: rgba(255,255,255,0.8); text-decoration: underline; }
+    .footer-beian { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; font-size: 0.8125rem; color: rgba(255,255,255,0.42); }
+    .footer-beian a { color: rgba(255,255,255,0.62); text-decoration: none; transition: color 180ms ease; }
+    .footer-beian a:hover { color: #FFF; text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .header-inner { height: 62px; }
+      .brand-sub { display: none; }
+      .nav-studio, .nav-peer { font-size: 0.75rem; }
+      .doc-hero h1 { font-size: 1.85rem; }
+      .footer-legal { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 640px) {
+      .table-wrap { margin-bottom: 1rem; }
+      .permission-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      .permission-table, .permission-table tbody, .permission-table tr, .permission-table td { display: block; width: 100%; }
+      .permission-table tr { margin-bottom: 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); }
+      .permission-table tr:last-child { margin-bottom: 0; }
+      .permission-table td { padding: 0.3rem 0; border: 0; }
+      .permission-table td::before { content: attr(data-label) "："; color: var(--ink); font-weight: 600; }
+    }
+    @media (max-width: 420px) {
+      .header-inner { gap: 0.5rem; }
+      .brand-name { font-size: 0.9375rem; }
+      .nav-studio, .nav-peer { font-size: 0.6875rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+    @media print {
+      .site-header, .site-footer, .skip-link { display: none !important; }
+      body { font-size: 11pt; line-height: 1.7; color: #000; }
+      .doc-hero { background: none; border: 0; }
+      .doc-hero-inner, .doc-body { max-width: none; padding-left: 0; padding-right: 0; }
+      .doc-section { break-inside: avoid; }
+      .doc-body p, .doc-body li, .permission-table td { color: #000; }
+      .doc-body a { color: #000; text-decoration: none; }
+    }
+  </style>
 </head>
 <body>
-    <h1>易背 App 隐私政策</h1>
-    <p>更新日期：2026年11月28日</p>
-    <p>感谢您使用【易背】。我们深知个人信息对您的重要性，并承诺保护您的隐私。</p>
-    
-    <h2>1. 信息收集与使用</h2>
-    <p>本 App 是一款纯本地运行的辅助记忆工具。<strong>我们不收集、不存储、不向任何第三方分享您的任何个人信息</strong>（包括但不限于姓名、手机号、地理位置、设备识别码等）。</p>
-    
-    <h2>2. 数据存储</h2>
-    <p>您在使用本 App 过程中创建的所有数据（包括导入的电子书、自定义的母卡与子卡、背诵进度等），均<strong>仅保存在您的本地设备中</strong>。卸载 App 后，这些数据将被彻底清除。</p>
-    
-    <h2>3. 网络与第三方</h2>
-    <p>本 App 不包含任何第三方广告、统计 SDK，不进行任何形式的数据追踪。除下载必背资料库外的必要网络请求外，不会与外部服务器发生数据交互。</p>
-    
-    <h2>4. 联系我们</h2>
-    <p>如果您对本隐私政策有任何疑问，请通过以下方式联系我们：<br>
-    邮箱：jianci@kestrix.app </p>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="nav-studio" href="https://jianci.net.cn">简易工作室</a>
+      <a class="brand" href="yibei.html" aria-label="易背首页">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">易背</span>
+        <span class="brand-sub">YIBEI</span>
+      </a>
+      <a class="nav-peer" href="index.html">简词 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="doc-hero" aria-labelledby="doc-title">
+      <div class="doc-hero-inner">
+        <p class="doc-eyebrow">Legal · 隐私政策</p>
+        <h1 id="doc-title">易背隐私政策</h1>
+        <p class="doc-meta"><span>更新日期：2026年11月23日</span></p>
+      </div>
+    </section>
+
+    <div class="doc-body">
+      <section class="doc-section" id="intro">
+        <p class="lead">易背由简易工作室开发运营，是一款 iOS 古诗文/课文背诵辅助工具（官网 jianci.net.cn）。本政策说明我们如何处理与您有关的信息。</p>
+      </section>
+
+      <section class="doc-section" id="promise-section">
+        <h2 id="promise">一、核心承诺：您的数据不出设备</h2>
+        <p>1.1 易背没有服务器，没有账号体系，不上传、不同步、不备份您的任何学习数据。</p>
+        <p>1.2 您的卡片、学习记录与导入图片仅保存在设备本地，我们既无技术手段访问，也不会以任何方式读取。</p>
+        <p>1.3 我们未接入任何第三方 SDK、广告、统计或推送组件，不进行用户画像、个性化推荐或商业利用。</p>
+        <p>1.4 因此，本政策不是一份收集清单，而是一份“不收集”声明。</p>
+      </section>
+
+      <section class="doc-section" id="data-section">
+        <h2 id="data">二、我们处理的信息</h2>
+        <p>2.1 我们不要求您提供、也不收集账号类信息，包括姓名、手机号、身份证号、位置、通讯录、设备标识符、剪切板内容或使用日志。</p>
+        <p>2.2 您主动创建的内容（卡片文字、拍摄或导入的图片、学习进度）仅由应用在本地读写，不会离开设备。</p>
+        <p>2.3 唯一涉及网络的场景是订阅购买：交易由 Apple 通过 App Store 处理，我们不接触、不存储您的支付信息、账单地址或 Apple ID，仅从 Apple 获得“订阅是否有效”的汇总状态以解锁功能；Apple 对交易信息的处理适用其自身隐私政策。</p>
+        <p>2.4 您通过邮件联系我们时，我们仅处理您主动提供的内容用于答复，并按必要期限删除。</p>
+      </section>
+
+      <section class="doc-section" id="permissions-section">
+        <h2 id="permissions">三、系统权限说明</h2>
+        <div class="table-wrap">
+          <table class="permission-table">
+            <thead>
+              <tr>
+                <th scope="col">权限</th>
+                <th scope="col">目的</th>
+                <th scope="col">请求时机</th>
+                <th scope="col">如何关闭</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="权限">相机</td>
+                <td data-label="目的">拍照创建背诵卡片</td>
+                <td data-label="请求时机">您首次点击“拍照建卡”时</td>
+                <td data-label="如何关闭">iOS 设置 - 易背 - 相机</td>
+              </tr>
+              <tr>
+                <td data-label="权限">照片库</td>
+                <td data-label="目的">从相册导入图片建卡</td>
+                <td data-label="请求时机">您首次点击“相册导入”时</td>
+                <td data-label="如何关闭">iOS 设置 - 易背 - 照片</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>拒绝授权不影响其他功能；已导入的图片仍保存在本地。</p>
+      </section>
+
+      <section class="doc-section" id="storage-section">
+        <h2 id="storage">四、存储、保留与删除</h2>
+        <p>4.1 所有数据存储于您的设备，保留期限由您决定，我们不留存远程副本。</p>
+        <p>4.2 <strong>卸载即删除</strong>：删除易背应用将同时删除应用内的卡片与学习记录，且不可恢复。iOS 备份（如 iCloud 备份）是否包含应用数据取决于您的系统设置，我们不参与该过程。</p>
+        <p>4.3 您可随时在应用内删除单张卡片或清空学习记录。</p>
+        <p>4.4 本地数据的安全性依赖 iOS 设备自身的保护机制（如锁屏密码与系统加密），请妥善保管设备；我们无法也无需为其设置额外服务器端安全措施。</p>
+      </section>
+
+      <section class="doc-section" id="sharing-section">
+        <h2 id="sharing">五、共享、转让与公开披露</h2>
+        <p>5.1 我们不出售、不出租、不共享您的个人信息，因为我们不持有这些信息。</p>
+        <p>5.2 除您自行通过系统功能导出或分享，或依法律法规及有权机关法定程序要求外，我们不向任何第三方提供信息；因数据不在我们手中，后一情形通常无法执行。</p>
+        <p>5.3 我们不会将任何数据用于商业分析、画像或营销。</p>
+      </section>
+
+      <section class="doc-section" id="minors-section">
+        <h2 id="minors">六、未成年人保护</h2>
+        <p>6.1 未满 18 周岁的未成年人应在监护人同意和指导下使用易背。</p>
+        <p>6.2 因数据仅存本地且我们无法访问，监护人可通过设备本身管理未成年人的使用与数据。</p>
+        <p>6.3 涉及付费订阅的，应由监护人操作或经其同意，并由监护人管理 Apple ID 购买权限。</p>
+      </section>
+
+      <section class="doc-section" id="contact-section">
+        <h2 id="contact">七、政策更新、您的权利与联系我们</h2>
+        <p>7.1 您对本地数据享有访问、更正、删除的完全控制，无需向我们申请。</p>
+        <p>7.2 本政策发生重大变更时，我们会在应用内或官网公布并更新日期；继续使用视为接受，不同意的请停止使用并卸载。</p>
+        <p>7.3 如对本政策有疑问，请联系：简易工作室，广东深圳，邮箱<a href="mailto:jianci@kestrix.app">jianci@kestrix.app</a>。我们将在 15 个工作日内答复。</p>
+        <p>7.4 本政策适用中华人民共和国大陆地区法律（不含冲突法）；争议协商不成的，可向深圳市有管辖权的人民法院起诉。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-brand-main">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>易背</span>
+          </span>
+          <small>简易工作室</small>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="https://jianci.net.cn">简易工作室</a>
+          <a href="index.html">简词</a>
+          <a href="yibei.html">易背首页</a>
+          <a href="help.html">使用帮助</a>
+        </nav>
+      </div>
+      <div class="footer-legal" aria-label="法律文件">
+        <div class="legal-group">
+          <strong>易背</strong>
+          <div class="legal-links"><a href="yibei-terms.html">用户协议</a><span aria-hidden="true">·</span><a href="yibei-privacy.html">隐私政策</a></div>
+        </div>
+        <div class="legal-group">
+          <strong>简词</strong>
+          <div class="legal-links"><a href="terms.html">用户协议</a><span aria-hidden="true">·</span><a href="privacy.html">隐私政策</a></div>
+        </div>
+        <div class="legal-group">
+          <strong>简词扫描</strong>
+          <div class="legal-links"><a href="terms.html">用户协议</a><span aria-hidden="true">·</span><a href="privacy.html">隐私政策</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 易背 · 简易工作室</span>
+        <span>技术支持：<a href="mailto:jianci@kestrix.app">jianci@kestrix.app</a></span>
+      </div>
+      <div class="footer-beian">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026165857号</a>
+        <span style="color: rgba(255,255,255,0.2);">|</span>
+        <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44030002019041" target="_blank" rel="noopener noreferrer">粤公网安备44030002019041号</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
